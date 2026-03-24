@@ -1,0 +1,29 @@
+<header class="sticky top-0 z-50 h-[72px] border-b border-gray-200 bg-white">
+  <div class="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between px-4 md:px-8">
+    <a class="flex items-center gap-2.5 no-underline" routerLink="/">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <path d="M16 2L4 7v9c0 7.5 5.2 14.5 12 16 6.8-1.5 12-8.5 12-16V7L16 2z" fill="#E8231F"/>
+        <path d="M11 16l3 3 7-7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="flex flex-col leading-tight">
+        <span class="text-lg font-extrabold text-greyscale-900">SmartCover</span>
+      </div>
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex">
+      <a class="text-sm font-medium text-greyscale-700 hover:text-primary" routerLink="/" routerLinkActive="text-primary" [routerLinkActiveOptions]="{exact:true}">Home</a>
+      <a class="text-sm font-medium text-greyscale-700 hover:text-primary" href="#">Products</a>
+      <a class="text-sm font-medium text-greyscale-700 hover:text-primary" href="#">About</a>
+      <a class="text-sm font-medium text-greyscale-700 hover:text-primary" href="#">Blog</a>
+      <a class="text-sm font-medium text-greyscale-700 hover:text-primary" href="#">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <a class="hidden items-center gap-1.5 text-sm font-semibold text-greyscale-900 hover:text-primary md:flex" href="tel:+18885550142">
+        <span class="material-icons-outlined">phone</span>
+        (888) 555-0142
+      </a>
+      <a class="inline-flex items-center rounded-md bg-primary px-4 py-2.5 text-sm font-bold text-white hover:bg-[#C41C1A]" routerLink="/quote/about-you">Get a Quote</a>
+    </div>
+  </div>
+</header>

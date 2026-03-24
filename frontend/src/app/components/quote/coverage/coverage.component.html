@@ -1,0 +1,75 @@
+<app-step-bar [activeStep]="2" />
+
+<main class="bg-gray-100">
+  <div class="mx-auto flex max-w-[1440px] flex-col gap-6 px-4 py-12 md:flex-row md:px-20">
+    <div class="flex-1">
+      <div class="rounded-lg border border-gray-200 bg-white p-8">
+        <h2 class="text-2xl font-extrabold text-greyscale-900">Select Your Coverage Types</h2>
+        <p class="mt-2 text-sm text-greyscale-600">Choose one or more insurance products you're interested in. Selecting multiple policies can save up to 25%.</p>
+
+        <div class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+          @for (opt of coverageOptions; track opt.id) {
+            <button
+              class="relative flex flex-col items-center gap-1 rounded-lg border-2 border-gray-200 bg-gray-100 px-3 py-4 text-center hover:border-[#E8231F]"
+              [ngClass]="qs.hasCoverage(opt.id) ? 'border-[#E8231F] bg-red-50' : ''"
+              (click)="qs.toggleCoverage(opt.id)"
+              type="button"
+            >
+              <span class="text-2xl">{{ opt.icon }}</span>
+              <span class="text-sm font-bold text-greyscale-900">{{ opt.label }}</span>
+              <span class="text-[11px] text-greyscale-500">{{ opt.desc }}</span>
+              @if (qs.hasCoverage(opt.id)) {
+                <div class="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-white">
+                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+              }
+            </button>
+          }
+        </div>
+
+        @if (qs.coverages().length >= 2) {
+          <div class="mt-4 flex items-center gap-3 rounded-lg border border-[#E8231F] bg-red-50 px-4 py-3 text-sm text-greyscale-900">
+            <svg width="16" height="16" fill="none" stroke="#E8231F" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span><strong>Bundle Discount:</strong> You qualify for up to 25% off by selecting {{ qs.coverages().length }} policies!</span>
+          </div>
+        }
+
+        @if (showError()) {
+          <p class="mt-4 text-sm text-primary">Please select at least one coverage type.</p>
+        }
+
+        <button class="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-md bg-primary text-sm font-bold text-white hover:bg-[#C41C1A]" (click)="continue()">
+          Continue to Coverage Details
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="w-full shrink-0 md:w-[300px]">
+      <div class="rounded-lg border border-gray-200 bg-white p-5">
+        <h4 class="text-sm font-bold text-greyscale-900">Your Quote Summary</h4>
+        <p class="mt-2 text-[10px] font-bold tracking-wide text-greyscale-500">COVERAGES SELECTED</p>
+        @if (qs.coverages().length === 0) {
+          <p class="mt-2 text-sm italic text-greyscale-500">No coverages selected yet</p>
+        } @else {
+          @for (cov of qs.coverages(); track cov) {
+            <div class="mt-2 flex items-center gap-2 rounded-md bg-red-50 px-3 py-2 text-sm font-semibold text-greyscale-900">
+              <svg width="14" height="14" fill="none" stroke="#E8231F" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              {{ coverageLabel(cov) }}
+            </div>
+          }
+          <div class="my-3 h-px bg-gray-200"></div>
+          <div class="flex items-center justify-between text-sm text-greyscale-600">
+            <span>Bundle Discount</span>
+            <span class="font-semibold text-green-700">{{ qs.coverages().length >= 2 ? 'Applied' : 'N/A' }}</span>
+          </div>
+          <div class="my-3 h-px bg-gray-200"></div>
+          <div class="flex items-center justify-between text-sm text-greyscale-600">
+            <span>Estimated Savings</span>
+            <span class="font-semibold text-green-700">{{ qs.coverages().length >= 2 ? 'Up to 25%' : '—' }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</main>

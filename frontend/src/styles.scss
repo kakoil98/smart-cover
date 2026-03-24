@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import 'material-icons/iconfont/material-icons.css';
+
+@theme {
+  --color-primary: #E8231F;
+  --color-secondary: #18181b;
+  --color-tertiary: #ffffff;
+  --color-greyscale-0: #FFFFFF;
+  --color-greyscale-300:#C5C7C8;
+  --color-greyscale-500: #757778;
+  --color-greysclae-700: #454748;
+  --color-greysclae-900: #000000;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #ffffff;
+    color: #18181b;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
